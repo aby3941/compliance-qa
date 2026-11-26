@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "compliance-qa"
+version = "0.1.0"
+description = "Question answering over the GDPR and the EU AI Act with hybrid retrieval, reranking and verified citations."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "anthropic>=2.14",
+    "fastapi>=0.115",
+    "fastembed>=0.9",
+    "httpx>=0.28",
+    "lxml>=5.3",
+    "pgvector>=0.5",
+    "psycopg[binary]>=3.2",
+    "pydantic>=2.9",
+    "python-dotenv>=1.0",
+    "uvicorn>=0.32",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.3", "ruff>=0.8"]
+
+[project.scripts]
+cqa = "compliance_qa.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+compliance_qa = ["static/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-m 'not integration and not slow'"
+markers = [
+    "integration: needs a running Postgres with pgvector (make db-up)",
+    "slow: downloads or runs the real embedding / reranking models",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
