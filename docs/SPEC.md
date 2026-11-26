@@ -20,7 +20,7 @@ compliance-qa/
   README.md
   docs/SPEC.md
   data/raw/<celex>.xhtml    # downloaded law texts (git-ignored)
-  evals/retrieval.jsonl     # golden retrieval questions (written separately, not by the implementer)
+  evals/retrieval.jsonl     # golden retrieval questions (hand-written and checked against the law text)
   evals/answers.jsonl       # golden answer questions (written separately)
   evals/results/            # eval outputs (committed)
   src/compliance_qa/
@@ -491,12 +491,12 @@ One self-contained page in vanilla HTML/CSS/JS with no build step and no externa
 - `@pytest.mark.slow`: real fastembed models and/or the full `data/raw` files. Skipped if the files are missing.
 - Fakes: a fake store/embedder/reranker for the retriever, a fake retriever + fake LLM for `QAService`, a fake Anthropic client (records kwargs, returns `SimpleNamespace` responses) and a fake runner for `ClaudeCodeLLM`, and a fake service for the API (`fastapi.testclient.TestClient`).
 
-## 14. Supporting files (implementer)
+## 14. Supporting files
 - `docker-compose.yml`: service `db`, image `pgvector/pgvector:pg17`, user/password/db `cqa`, port `5433:5432`, named volume, `pg_isready` healthcheck.
 - `Makefile` (with a `CONTAINER ?= $(shell command -v docker || command -v podman)` fallback so it works with Docker or Podman): `install`, `db-up` (runs the container directly with `$(CONTAINER) run`, idempotent), `db-down`, `ingest`, `test`, `test-all` (`-m ""`, needs the db), `lint`, `eval`, `serve`.
 - `.env.example` with every variable from §11 and comments. `ANTHROPIC_API_KEY=` is left empty.
 - `.github/workflows/ci.yml`: on push/PR, Python 3.12, `pip install -e ".[dev]"`, `ruff check .`, `pytest`, then a second job with a `pgvector/pgvector:pg17` service container running `pytest -m integration`.
-- `README.md`: written last, by the main session, from real eval output only.
+- `README.md`: written last, from real eval output only.
 
 ---
 
