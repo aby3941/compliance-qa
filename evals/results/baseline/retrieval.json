@@ -1,0 +1,85 @@
+{
+  "n": 55,
+  "modes": {
+    "vector": {
+      "hit@1": 0.382,
+      "hit@3": 0.655,
+      "hit@5": 0.782,
+      "hit@10": 0.836,
+      "mrr@10": 0.552
+    },
+    "keyword": {
+      "hit@1": 0.309,
+      "hit@3": 0.473,
+      "hit@5": 0.527,
+      "hit@10": 0.636,
+      "mrr@10": 0.405
+    },
+    "hybrid": {
+      "hit@1": 0.455,
+      "hit@3": 0.6,
+      "hit@5": 0.691,
+      "hit@10": 0.873,
+      "mrr@10": 0.567
+    },
+    "hybrid_rerank": {
+      "hit@1": 0.491,
+      "hit@3": 0.782,
+      "hit@5": 0.818,
+      "hit@10": 0.891,
+      "mrr@10": 0.639
+    }
+  },
+  "misses": {
+    "vector": [
+      "gdpr-lawful-bases",
+      "gdpr-automated-decisions",
+      "gdpr-security",
+      "gdpr-territorial",
+      "gdpr-eu-representative",
+      "gdpr-retention",
+      "gdpr-rectification",
+      "ai-emotion-workplace",
+      "ai-deployer-obligations"
+    ],
+    "keyword": [
+      "gdpr-erasure",
+      "gdpr-access",
+      "gdpr-lawful-bases",
+      "gdpr-automated-decisions",
+      "gdpr-processor-contract",
+      "gdpr-security",
+      "gdpr-transfer-outside-eu",
+      "gdpr-scc",
+      "gdpr-territorial",
+      "gdpr-response-time",
+      "gdpr-retention",
+      "gdpr-complaint",
+      "gdpr-employment",
+      "gdpr-rectification",
+      "gdpr-personal-data-definition",
+      "ai-social-scoring",
+      "ai-chatbot-disclosure",
+      "ai-fines",
+      "ai-human-oversight",
+      "ai-application-dates"
+    ],
+    "hybrid": [
+      "gdpr-automated-decisions",
+      "gdpr-security",
+      "gdpr-scc",
+      "gdpr-retention",
+      "gdpr-rectification",
+      "gdpr-personal-data-definition",
+      "ai-emotion-workplace"
+    ],
+    "hybrid_rerank": [
+      "gdpr-lawful-bases",
+      "gdpr-automated-decisions",
+      "gdpr-security",
+      "gdpr-eu-representative",
+      "ai-emotion-workplace",
+      "ai-chatbot-disclosure"
+    ]
+  }
+}

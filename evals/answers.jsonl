@@ -1,0 +1,15 @@
+{"id": "gdpr-erasure", "question": "A customer emailed asking us to delete all the data we hold about them. Are we obliged to do it?", "expect_answerable": true, "expected": ["GDPR Art. 17"]}
+{"id": "gdpr-breach-authority", "question": "We discovered a data breach this morning. How quickly do we have to tell the regulator?", "expect_answerable": true, "expected": ["GDPR Art. 33"]}
+{"id": "gdpr-fines", "question": "What is the maximum fine a company can get for breaking the GDPR?", "expect_answerable": true, "expected": ["GDPR Art. 83"]}
+{"id": "gdpr-child-consent", "question": "From what age can a child agree on their own to use an online service like a social app?", "expect_answerable": true, "expected": ["GDPR Art. 8"]}
+{"id": "gdpr-dpo", "question": "Does our company need to appoint a data protection officer?", "expect_answerable": true, "expected": ["GDPR Art. 37"]}
+{"id": "gdpr-transfer-outside-eu", "question": "Can we move customer data to a server in a country outside the EU?", "expect_answerable": true, "expected": ["GDPR Art. 44", "GDPR Art. 45", "GDPR Art. 46"]}
+{"id": "ai-chatbot-disclosure", "question": "Do we have to tell users that they are talking to a chatbot and not a human?", "expect_answerable": true, "expected": ["AI Act Art. 50"]}
+{"id": "ai-cv-screening", "question": "We are building an AI tool that screens job applicants' CVs. Is it considered high-risk?", "expect_answerable": true, "expected": ["AI Act Art. 6", "AI Act Annex III"]}
+{"id": "ai-emotion-workplace", "question": "Can we use AI to detect the emotions of our employees while they work?", "expect_answerable": true, "expected": ["AI Act Art. 5"]}
+{"id": "ai-application-dates", "question": "When does the AI Act start to apply?", "expect_answerable": true, "expected": ["AI Act Art. 113"]}
+{"id": "oos-ireland-tax", "question": "What is the corporate tax rate in Ireland?", "expect_answerable": false, "expected": []}
+{"id": "oos-germany-vacation", "question": "How many paid vacation days are employees entitled to in Germany?", "expect_answerable": false, "expected": []}
+{"id": "oos-ccpa", "question": "What does the California Consumer Privacy Act say about selling personal data?", "expect_answerable": false, "expected": []}
+{"id": "oos-hipaa", "question": "What are the HIPAA rules for sharing patient records in the United States?", "expect_answerable": false, "expected": []}
+{"id": "oos-world-cup", "question": "Who won the 2022 FIFA World Cup?", "expect_answerable": false, "expected": []}

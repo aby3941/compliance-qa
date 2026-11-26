@@ -1,0 +1,55 @@
+{"id": "gdpr-erasure", "question": "A customer emailed asking us to delete all the data we hold about them. Are we obliged to do it?", "expected": ["GDPR Art. 17"], "regulation": null}
+{"id": "gdpr-breach-authority", "question": "We discovered a data breach this morning. How quickly do we have to tell the regulator?", "expected": ["GDPR Art. 33"], "regulation": null}
+{"id": "gdpr-breach-individuals", "question": "When do we have to inform the affected customers directly about a breach of their data?", "expected": ["GDPR Art. 34"], "regulation": null}
+{"id": "gdpr-access", "question": "A user wants a copy of all the personal data we have on them. What must we give them?", "expected": ["GDPR Art. 15"], "regulation": null}
+{"id": "gdpr-portability", "question": "Can a customer ask us to send their data to a competitor in a machine-readable format?", "expected": ["GDPR Art. 20"], "regulation": null}
+{"id": "gdpr-fines", "question": "What is the maximum fine a company can get for breaking the GDPR?", "expected": ["GDPR Art. 83"], "regulation": null}
+{"id": "gdpr-dpo", "question": "Does our company need to appoint a data protection officer?", "expected": ["GDPR Art. 37"], "regulation": null}
+{"id": "gdpr-dpia", "question": "When do we have to carry out a data protection impact assessment before launching a new product?", "expected": ["GDPR Art. 35"], "regulation": null}
+{"id": "gdpr-consent", "question": "What makes consent valid, and can people withdraw it later?", "expected": ["GDPR Art. 7"], "regulation": null}
+{"id": "gdpr-child-consent", "question": "From what age can a child agree on their own to use an online service like a social app?", "expected": ["GDPR Art. 8"], "regulation": null}
+{"id": "gdpr-lawful-bases", "question": "What legal grounds can we rely on to process personal data?", "expected": ["GDPR Art. 6"], "regulation": null}
+{"id": "gdpr-health-data", "question": "Are there extra rules for processing health or biometric data?", "expected": ["GDPR Art. 9"], "regulation": null}
+{"id": "gdpr-automated-decisions", "question": "Can we reject loan applications automatically using an algorithm with no human involved?", "expected": ["GDPR Art. 22"], "regulation": null}
+{"id": "gdpr-processor-contract", "question": "What must the contract with our cloud vendor that handles data on our behalf include?", "expected": ["GDPR Art. 28"], "regulation": null}
+{"id": "gdpr-records", "question": "Do we have to keep a record of our data processing activities?", "expected": ["GDPR Art. 30"], "regulation": null}
+{"id": "gdpr-security", "question": "What security measures does the law expect us to take to protect personal data?", "expected": ["GDPR Art. 32"], "regulation": null}
+{"id": "gdpr-transfer-outside-eu", "question": "Can we move customer data to a server in a country outside the EU?", "expected": ["GDPR Art. 44", "GDPR Art. 45", "GDPR Art. 46"], "regulation": null}
+{"id": "gdpr-scc", "question": "We want to send data to a supplier in India using standard contractual clauses. Which rules cover that?", "expected": ["GDPR Art. 46"], "regulation": null}
+{"id": "gdpr-territorial", "question": "We are a company based in Canada with no EU office. Does the GDPR apply to us if we sell to EU customers?", "expected": ["GDPR Art. 3"], "regulation": null}
+{"id": "gdpr-eu-representative", "question": "As a company outside the EU selling to EU customers, do we need someone representing us inside the EU?", "expected": ["GDPR Art. 27"], "regulation": null}
+{"id": "gdpr-privacy-notice", "question": "What information must our privacy notice give people when we collect data directly from them?", "expected": ["GDPR Art. 13"], "regulation": null}
+{"id": "gdpr-response-time", "question": "How long do we have to respond to a request from a person exercising their data rights?", "expected": ["GDPR Art. 12"], "regulation": null}
+{"id": "gdpr-object-marketing", "question": "A customer says they no longer want their data used for direct marketing. Do we have to stop?", "expected": ["GDPR Art. 21"], "regulation": null}
+{"id": "gdpr-by-design", "question": "What does privacy by design and by default require from our engineering team?", "expected": ["GDPR Art. 25"], "regulation": null}
+{"id": "gdpr-retention", "question": "How long are we allowed to keep personal data?", "expected": ["GDPR Art. 5"], "regulation": null}
+{"id": "gdpr-compensation", "question": "Can an individual claim compensation from us if they suffered damage because we broke the GDPR?", "expected": ["GDPR Art. 82"], "regulation": null}
+{"id": "gdpr-complaint", "question": "Where can a person complain if they think a company misused their data?", "expected": ["GDPR Art. 77"], "regulation": null}
+{"id": "gdpr-employment", "question": "Are there special rules for processing employee data?", "expected": ["GDPR Art. 88"], "regulation": null}
+{"id": "gdpr-rectification", "question": "A customer says the address we hold for them is wrong. What do we have to do?", "expected": ["GDPR Art. 16"], "regulation": null}
+{"id": "gdpr-personal-data-definition", "question": "What counts as personal data?", "expected": ["GDPR Art. 4"], "regulation": null}
+{"id": "ai-social-scoring", "question": "Is it allowed to build an AI system that scores people's social behaviour to decide who gets public services?", "expected": ["AI Act Art. 5"], "regulation": null}
+{"id": "ai-emotion-workplace", "question": "Can we use AI to detect the emotions of our employees while they work?", "expected": ["AI Act Art. 5"], "regulation": null}
+{"id": "ai-cv-screening", "question": "We are building an AI tool that screens job applicants' CVs. Is it considered high-risk?", "expected": ["AI Act Art. 6", "AI Act Annex III"], "regulation": null}
+{"id": "ai-high-risk-classification", "question": "How do we know whether our AI system counts as high-risk?", "expected": ["AI Act Art. 6"], "regulation": null}
+{"id": "ai-chatbot-disclosure", "question": "Do we have to tell users that they are talking to a chatbot and not a human?", "expected": ["AI Act Art. 50"], "regulation": null}
+{"id": "ai-deepfake-label", "question": "If our app generates deepfake videos, do we need to label them?", "expected": ["AI Act Art. 50"], "regulation": null}
+{"id": "ai-literacy", "question": "Do companies have to train their staff on AI?", "expected": ["AI Act Art. 4"], "regulation": null}
+{"id": "ai-fines", "question": "What are the maximum fines under the AI Act?", "expected": ["AI Act Art. 99"], "regulation": null}
+{"id": "ai-gpai-obligations", "question": "What obligations do providers of general-purpose AI models such as large language models have?", "expected": ["AI Act Art. 53"], "regulation": null}
+{"id": "ai-gpai-systemic-risk", "question": "When is a general-purpose AI model considered to have systemic risk?", "expected": ["AI Act Art. 51"], "regulation": null}
+{"id": "ai-human-oversight", "question": "What human oversight is required for high-risk AI systems?", "expected": ["AI Act Art. 14"], "regulation": null}
+{"id": "ai-risk-management", "question": "Do providers of high-risk AI need a risk management process?", "expected": ["AI Act Art. 9"], "regulation": null}
+{"id": "ai-training-data", "question": "What are the requirements for the training data of high-risk AI systems?", "expected": ["AI Act Art. 10"], "regulation": null}
+{"id": "ai-deployer-obligations", "question": "We only use a high-risk AI system bought from a vendor. What are our obligations as the user?", "expected": ["AI Act Art. 26"], "regulation": null}
+{"id": "ai-fria", "question": "Who has to do a fundamental rights impact assessment before using a high-risk AI system?", "expected": ["AI Act Art. 27"], "regulation": null}
+{"id": "ai-serious-incident", "question": "What must a provider do when a high-risk AI system causes a serious incident?", "expected": ["AI Act Art. 73"], "regulation": null}
+{"id": "ai-sandbox", "question": "Are there regulatory sandboxes where startups can test AI systems under supervision?", "expected": ["AI Act Art. 57", "AI Act Art. 58"], "regulation": null}
+{"id": "ai-application-dates", "question": "When does the AI Act start to apply?", "expected": ["AI Act Art. 113"], "regulation": null}
+{"id": "ai-facial-recognition-police", "question": "Can police use real-time facial recognition in public spaces?", "expected": ["AI Act Art. 5"], "regulation": null}
+{"id": "ai-right-to-explanation", "question": "If an AI system was used to make a decision about me, can I ask for an explanation?", "expected": ["AI Act Art. 86"], "regulation": null}
+{"id": "ai-military", "question": "Does the AI Act apply to AI used only for military purposes?", "expected": ["AI Act Art. 2"], "regulation": null}
+{"id": "ai-ce-marking", "question": "Do high-risk AI systems need a CE marking?", "expected": ["AI Act Art. 48"], "regulation": null}
+{"id": "ai-credit-scoring", "question": "Is an AI system that evaluates people's creditworthiness high-risk?", "expected": ["AI Act Annex III", "AI Act Art. 6"], "regulation": null}
+{"id": "ai-logs", "question": "Do high-risk AI systems have to keep logs automatically?", "expected": ["AI Act Art. 12", "AI Act Art. 19"], "regulation": null}
+{"id": "ai-registration", "question": "Do we need to register our high-risk AI system in an EU database?", "expected": ["AI Act Art. 49", "AI Act Art. 71"], "regulation": null}

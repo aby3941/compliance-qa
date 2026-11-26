@@ -1,0 +1,25 @@
+{"id": "ho-gdpr-pause-processing", "question": "A customer disputes the accuracy of their data and wants us to stop using it until we check. Can they make us pause?", "expected": ["GDPR Art. 18"], "regulation": null}
+{"id": "ho-gdpr-tell-partners", "question": "After we correct or delete someone's data, do we have to tell the partners we shared it with?", "expected": ["GDPR Art. 19"], "regulation": null}
+{"id": "ho-gdpr-bought-list", "question": "We bought a marketing list from a data broker. What do we have to tell the people on it?", "expected": ["GDPR Art. 14"], "regulation": null}
+{"id": "ho-gdpr-joint-controllers", "question": "Two companies decide together how customer data is used in a shared loyalty program. How do they split responsibility?", "expected": ["GDPR Art. 26"], "regulation": null}
+{"id": "ho-gdpr-transfer-exception", "question": "There is no adequacy decision for the destination country. Can we still transfer data if the person explicitly agrees?", "expected": ["GDPR Art. 49"], "regulation": null}
+{"id": "ho-gdpr-criminal-records", "question": "Can we run criminal background checks on job candidates?", "expected": ["GDPR Art. 10"], "regulation": null}
+{"id": "ho-gdpr-research", "question": "Do the rules relax when we use personal data for scientific research or statistics?", "expected": ["GDPR Art. 89"], "regulation": null}
+{"id": "ho-gdpr-household", "question": "Does the GDPR apply to a private person keeping a contact list of friends on their phone?", "expected": ["GDPR Art. 2"], "regulation": null}
+{"id": "ho-gdpr-dpo-fired", "question": "Can a company fire its data protection officer for giving advice management doesn't like?", "expected": ["GDPR Art. 38"], "regulation": null}
+{"id": "ho-gdpr-group-transfers", "question": "Our corporate group moves employee data between its offices worldwide. Is there a group-wide mechanism approved by regulators for that?", "expected": ["GDPR Art. 47"], "regulation": null}
+{"id": "ho-gdpr-regulator-ban", "question": "Can a data protection authority order a company to stop processing data altogether?", "expected": ["GDPR Art. 58"], "regulation": null}
+{"id": "ho-gdpr-high-risk-consult", "question": "Our impact assessment shows high risk we cannot reduce. Do we have to talk to the regulator before going ahead?", "expected": ["GDPR Art. 36"], "regulation": null}
+{"id": "ho-ai-deployer-definition", "question": "Our bank uses an AI model built by a vendor. Are we the provider or the deployer under the AI Act?", "expected": ["AI Act Art. 3"], "regulation": null}
+{"id": "ho-ai-modify-system", "question": "If we substantially modify a high-risk AI system from a vendor, do we take on the provider's obligations?", "expected": ["AI Act Art. 25"], "regulation": null}
+{"id": "ho-ai-importer", "question": "We import an AI system made in the US to sell in the EU. What do we have to check before selling it?", "expected": ["AI Act Art. 23"], "regulation": null}
+{"id": "ho-ai-conformity", "question": "Who checks that a high-risk AI system meets the requirements before it goes on the market?", "expected": ["AI Act Art. 43"], "regulation": null}
+{"id": "ho-ai-cybersecurity", "question": "What does the AI Act require about accuracy and protection against attacks for high-risk systems?", "expected": ["AI Act Art. 15"], "regulation": null}
+{"id": "ho-ai-instructions", "question": "What information must a vendor of a high-risk AI system give to the businesses that use it?", "expected": ["AI Act Art. 13"], "regulation": null}
+{"id": "ho-ai-gpai-red-teaming", "question": "Do providers of the most powerful general-purpose AI models have to do adversarial testing?", "expected": ["AI Act Art. 55"], "regulation": null}
+{"id": "ho-ai-copyright", "question": "Do AI model providers have to respect copyright and publish a summary of their training data?", "expected": ["AI Act Art. 53"], "regulation": null}
+{"id": "ho-ai-face-scraping", "question": "Can we build a face recognition database by scraping photos from the internet?", "expected": ["AI Act Art. 5"], "regulation": null}
+{"id": "ho-ai-sme-support", "question": "Does the AI Act give small companies and startups any special support?", "expected": ["AI Act Art. 62"], "regulation": null}
+{"id": "ho-ai-gpai-fines", "question": "How much can a provider of a general-purpose AI model be fined?", "expected": ["AI Act Art. 101"], "regulation": null}
+{"id": "ho-ai-exam-grading", "question": "An AI system that grades students' exams. Is that high-risk?", "expected": ["AI Act Annex III", "AI Act Art. 6"], "regulation": null}
+{"id": "ho-ai-worker-notice", "question": "We plan to use a high-risk AI system to monitor our staff. Do we have to tell them first?", "expected": ["AI Act Art. 26"], "regulation": null}

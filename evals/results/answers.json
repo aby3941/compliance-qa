@@ -1,0 +1,369 @@
+{
+  "n": 15,
+  "metrics": {
+    "answer_rate": 0.9,
+    "refusal_rate": 1.0,
+    "citation_accuracy": 0.889,
+    "quote_verified_rate": 1.0,
+    "latency_p50_ms": 14547,
+    "latency_p95_ms": 19677,
+    "errors": 0,
+    "faithfulness": 0.889
+  },
+  "cases": [
+    {
+      "id": "gdpr-erasure",
+      "question": "A customer emailed asking us to delete all the data we hold about them. Are we obliged to do it?",
+      "expect_answerable": true,
+      "expected": [
+        "GDPR Art. 17"
+      ],
+      "answerable": true,
+      "guardrail": null,
+      "answer": "You're not automatically obliged to delete it, but you must if any one of the grounds in Article 17(1) GDPR applies, and then you must do so \"without undue delay\" [7]. Those grounds are: the data are no longer needed for the purpose you collected them for; the customer withdraws consent and you have no other legal basis; the customer objects under Article 21 and you have no overriding legitimate grounds; the data were processed unlawfully; the law requires you to erase them; or the data were collected when offering information society services under Article 8(1) [7]. You may still lawfully keep data you need for things like meeting a legal obligation or establishing, exercising or defending legal claims [6]. These sources only describe those exceptions in Recital 65, not in the operative text of Article 17(3). Either way, reply within one month, at no charge, and give your reasons if you won't comply in full [5]. You can use the customer's login details to confirm who they are [3]. If you erase data, tell each recipient you shared it with unless that is impossible or takes disproportionate effort (Article 19 GDPR) [8]. If you made the data public, take reasonable steps to tell other controllers processing it about the request (Article 17(2) GDPR) [1].",
+      "cited": [
+        "GDPR Art. 17",
+        "GDPR Recital 65",
+        "GDPR Recital 59",
+        "GDPR Recital 57",
+        "GDPR Art. 19",
+        "GDPR Art. 17"
+      ],
+      "quote_verified": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "latency_ms": 19449,
+      "error": null,
+      "verdict": "supported",
+      "judge_reason": "Every claim matches the cited sources: the Article 17(1) grounds and the \"without undue delay\" duty, the retention exceptions in Recital 65, the one-month, free-of-charge reply with reasons in Recital 59, identification by login credentials in Recital 57, and the notification duties in Articles 19 and 17(2); the only flaw is that the objection ground is simplified, because Article 21(2) objections do not depend on whether there are overriding grounds."
+    },
+    {
+      "id": "gdpr-breach-authority",
+      "question": "We discovered a data breach this morning. How quickly do we have to tell the regulator?",
+      "expect_answerable": true,
+      "expected": [
+        "GDPR Art. 33"
+      ],
+      "answerable": true,
+      "guardrail": null,
+      "answer": "Under Article 33(1) GDPR, you must notify the competent supervisory authority without undue delay and, where feasible, within 72 hours of becoming aware of the breach. If you discovered it this morning, that clock started this morning [2]. You don't have to notify if the breach is unlikely to result in a risk to people's rights and freedoms, but you must be able to show why under the accountability principle [2][1]. If you miss the 72 hours, the notification must explain the delay [2]. If you don't have all the information yet, Article 33(4) lets you provide it in phases without undue further delay, so don't hold back the first notice while you finish investigating [4]. You must also document the breach, its effects and the steps you took to fix it, whether or not you notify [8]. If the breach is likely to pose a high risk to individuals, Article 34(1) also requires you to tell the affected people without undue delay [7].",
+      "cited": [
+        "GDPR Art. 33",
+        "GDPR Recital 85",
+        "GDPR Art. 33",
+        "GDPR Art. 33",
+        "GDPR Art. 34"
+      ],
+      "quote_verified": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "latency_ms": 17939,
+      "error": null,
+      "verdict": "supported",
+      "judge_reason": "Every claim matches the sources: the 72-hour deadline, the risk exemption with accountability, giving reasons for a delay, providing information in phases, documenting every breach, and telling affected people when the risk is high all appear in Art. 33(1), 33(4), 33(5), 34(1) and Recital 85."
+    },
+    {
+      "id": "gdpr-fines",
+      "question": "What is the maximum fine a company can get for breaking the GDPR?",
+      "expect_answerable": true,
+      "expected": [
+        "GDPR Art. 83"
+      ],
+      "answerable": true,
+      "guardrail": null,
+      "answer": "For a company, the highest GDPR fine is up to EUR 20 million or 4% of total worldwide annual turnover for the preceding financial year, whichever is higher [4][1]. That top tier applies under Article 83(5) GDPR to breaches of the basic processing principles and consent rules (Articles 5, 6, 7 and 9), data subjects' rights (Articles 12 to 22), and rules on transfers to third countries (Articles 44 to 49) [4]. Under Article 83(6), it also applies to ignoring an order from the supervisory authority [1][4]. A lower tier of up to EUR 10 million or 2% of worldwide turnover, whichever is higher, applies to other obligations, such as those in Articles 8, 11 and 25 to 39 [2]. If a company breaks several provisions in the same or linked processing operations, the total fine cannot exceed the cap for the most serious breach [3]. These amounts are only upper limits: the authority sets the actual fine case by case, and it must be effective, proportionate and dissuasive [5][8].",
+      "cited": [
+        "GDPR Art. 83",
+        "GDPR Art. 83",
+        "GDPR Art. 83",
+        "GDPR Art. 83",
+        "GDPR Art. 83",
+        "GDPR Recital 150"
+      ],
+      "quote_verified": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "latency_ms": 19677,
+      "error": null,
+      "verdict": "supported",
+      "judge_reason": "Every claim matches the cited text: the EUR 20M/4% cap and its scope in Art. 83(5) and 83(6), the EUR 10M/2% tier in Art. 83(4), the rule for several linked breaches in Art. 83(3), and the case-by-case, effective, proportionate and dissuasive setting of fines in Art. 83(1) and Recital 150."
+    },
+    {
+      "id": "gdpr-child-consent",
+      "question": "From what age can a child agree on their own to use an online service like a social app?",
+      "expect_answerable": true,
+      "expected": [
+        "GDPR Art. 8"
+      ],
+      "answerable": true,
+      "guardrail": null,
+      "answer": "Under Article 8(1) GDPR, a child can consent on their own to an online service offered directly to them, such as a social app, from age 16 [1]. Below 16, the processing is lawful only if a parent or other holder of parental responsibility gives or authorises consent [1]. Each EU Member State can set a lower age in its own law, but not below 13, so the threshold can be anywhere from 13 to 16 depending on the country [1]. These sources don't say which age each country has chosen. Where parental consent is needed, Article 8(2) GDPR requires the controller to make reasonable efforts to verify it, taking available technology into account [4]. Article 8 also leaves national contract law untouched, including rules on whether a contract with a child is valid [5].",
+      "cited": [
+        "GDPR Art. 8",
+        "GDPR Art. 8",
+        "GDPR Art. 8",
+        "GDPR Art. 8"
+      ],
+      "quote_verified": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "latency_ms": 12939,
+      "error": null,
+      "verdict": "supported",
+      "judge_reason": "Each claim matches the sources: Article 8(1) covers the age of 16, parental consent below that age, and the national option to lower the age to no less than 13; Article 8(2) covers verifying parental consent; and Article 8(3) leaves national contract law unaffected."
+    },
+    {
+      "id": "gdpr-dpo",
+      "question": "Does our company need to appoint a data protection officer?",
+      "expect_answerable": true,
+      "expected": [
+        "GDPR Art. 37"
+      ],
+      "answerable": false,
+      "guardrail": null,
+      "answer": "I can't tell from these excerpts whether your company has to appoint a data protection officer. The rules that decide this aren't included, such as the conditions in Article 37(1) GDPR (for example, processing done by public bodies, large-scale regular and systematic monitoring of people, or large-scale processing of special categories of data). The excerpts only cover how a DPO can be appointed and how the role works: a single DPO for a group of companies or for several public bodies, a staff member or an outside contractor, the DPO's independence and resources, and conflicts of interest. To answer your question, I would need the text of Article 37(1) GDPR and some facts about your company's processing activities.",
+      "cited": [],
+      "quote_verified": [],
+      "latency_ms": 10477,
+      "error": null
+    },
+    {
+      "id": "gdpr-transfer-outside-eu",
+      "question": "Can we move customer data to a server in a country outside the EU?",
+      "expect_answerable": true,
+      "expected": [
+        "GDPR Art. 44",
+        "GDPR Art. 45",
+        "GDPR Art. 46"
+      ],
+      "answerable": true,
+      "guardrail": null,
+      "answer": "Yes, but only if you meet the GDPR's transfer rules in Chapter V; under Article 44 GDPR a transfer outside the EU can happen only if those conditions are met, including for any onward transfer from that country to another [3]. The simplest route is an adequacy decision: if the Commission has decided the destination country, territory or sector gives adequate protection, you can transfer without any specific authorisation under Article 45(1) GDPR [5]. If there is no adequacy decision, Article 46(1) GDPR lets you transfer only if you put appropriate safeguards in place and the people whose data it is have enforceable rights and effective legal remedies [2]. Customers can also ask to be told which Article 46 safeguards apply to the transfer, under Article 15(2) GDPR [4]. If an adequacy decision is later withdrawn, transfers to that country should stop unless the safeguard rules or the derogations for specific situations are met [6]. These sources don't list the specific safeguard tools (beyond mentioning binding corporate rules) or what the derogations are, and they don't say which countries currently have adequacy decisions, so you would need those texts to choose a mechanism [6].",
+      "cited": [
+        "GDPR Art. 44",
+        "GDPR Art. 45",
+        "GDPR Art. 46",
+        "GDPR Art. 15",
+        "GDPR Recital 107"
+      ],
+      "quote_verified": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "latency_ms": 13971,
+      "error": null,
+      "verdict": "supported",
+      "judge_reason": "Each claim matches the cited text: Art. 44 sets the general rule and covers onward transfers, Art. 45(1) covers adequacy decisions, Art. 46(1) covers appropriate safeguards with enforceable rights and remedies, Art. 15(2) gives the right to be informed, and Recital 107 covers loss of adequacy, while the stated limits on what the sources cover are accurate."
+    },
+    {
+      "id": "ai-chatbot-disclosure",
+      "question": "Do we have to tell users that they are talking to a chatbot and not a human?",
+      "expect_answerable": true,
+      "expected": [
+        "AI Act Art. 50"
+      ],
+      "answerable": true,
+      "guardrail": null,
+      "answer": "Generally yes. Under the AI Act, people should be told they are interacting with an AI system, unless that is obvious to a reasonably well-informed, observant and circumspect person given the circumstances and context of use [6]. This applies whether or not the system is classed as high-risk, because AI systems that interact with people can create risks of impersonation or deception [6]. If your chatbot is meant to interact with vulnerable groups, such as children or people with disabilities, you should take their characteristics into account when giving the notice, and the notice should be in formats accessible to people with disabilities [6]. The non-binding AI HLEG ethics guidelines also say transparency includes making people aware that they are communicating with an AI system [3]. One limit: these sources are recitals, which explain the law's purpose, and they don't include the binding article that sets out this chatbot duty (Article 50(1) AI Act). Check that article's exact wording before you finalise your compliance position.",
+      "cited": [
+        "AI Act Recital 132",
+        "AI Act Recital 132",
+        "AI Act Recital 132",
+        "AI Act Recital 27"
+      ],
+      "quote_verified": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "latency_ms": 14547,
+      "error": null,
+      "verdict": "partially_supported",
+      "judge_reason": "The claims about notifying users, the 'obvious' exception, applying regardless of high-risk status, vulnerable groups, accessible formats and the AI HLEG transparency principle are all supported by Recitals 132 and 27, but naming Article 50(1) as the binding article for the chatbot duty is not in the provided sources."
+    },
+    {
+      "id": "ai-cv-screening",
+      "question": "We are building an AI tool that screens job applicants' CVs. Is it considered high-risk?",
+      "expect_answerable": true,
+      "expected": [
+        "AI Act Art. 6",
+        "AI Act Annex III"
+      ],
+      "answerable": true,
+      "guardrail": null,
+      "answer": "Yes. A tool that screens job applicants' CVs counts as a high-risk AI system under the EU AI Act. Article 6(2) says any AI system listed in Annex III is high-risk [6]. Point 4(a) of Annex III lists AI systems meant to be used for recruiting or selecting people, and it names analysing and filtering job applications and evaluating candidates as examples [2]. Recital 57 gives the reason: these systems can have a real impact on people's future careers and livelihoods, and they can repeat past patterns of discrimination [4]. One practical point: if an employer uses the tool at work, Article 26(7) requires it to tell workers' representatives and the affected workers before using it [7]. These excerpts don't set out all of your obligations as the company building the tool, so check the AI Act's other high-risk requirements, such as the testing duties in Article 9(6) [8].",
+      "cited": [
+        "AI Act Art. 6",
+        "AI Act Annex III",
+        "AI Act Recital 57",
+        "AI Act Art. 26",
+        "AI Act Art. 9"
+      ],
+      "quote_verified": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "latency_ms": 15323,
+      "error": null,
+      "verdict": "supported",
+      "judge_reason": "Each claim matches a cited source: the high-risk classification follows from Art. 6(2) and Annex III point 4(a), the reasoning comes from Recital 57, the duty to inform workers comes from Art. 26(7), and the testing duty comes from Art. 9(6)."
+    },
+    {
+      "id": "ai-emotion-workplace",
+      "question": "Can we use AI to detect the emotions of our employees while they work?",
+      "expect_answerable": true,
+      "expected": [
+        "AI Act Art. 5"
+      ],
+      "answerable": true,
+      "guardrail": null,
+      "answer": "Generally, no. Article 5(1)(f) of the AI Act bans the use of AI systems to infer the emotions of a person in the workplace. There is one exception, for systems meant for medical or safety reasons [3]. The recitals explain why: these systems have a weak scientific basis, can lead to discrimination, and are especially intrusive given the imbalance of power between employer and employee [1]. An \"emotion recognition system\" means an AI system that identifies or infers emotions or intentions, such as happiness, anger or embarrassment, from people's biometric data [6][2]. The ban does not cover detecting physical states like pain or fatigue, for example fatigue checks on pilots or drivers to prevent accidents. Nor does it cover simply detecting visible expressions like a smile or a raised voice, unless they are used to infer emotions [2]. If a system falls under the medical or safety exception, it is still treated as high-risk under Annex III. You would also have to tell exposed employees that it is running and process their data in line with the GDPR (Article 50(3) AI Act) [5][4].",
+      "cited": [
+        "AI Act Art. 5",
+        "AI Act Recital 44",
+        "AI Act Art. 3",
+        "AI Act Recital 18",
+        "AI Act Annex III",
+        "AI Act Art. 50"
+      ],
+      "quote_verified": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "latency_ms": 16188,
+      "error": null,
+      "verdict": "supported",
+      "judge_reason": "Every claim matches the sources: the Art. 5(1)(f) ban and its medical/safety exception, the reasons given in Recital 44, the definition and exclusions in Art. 3(39) and Recital 18, Annex III 1(c) listing emotion recognition (where permitted) as high-risk, and the duties to inform employees and follow the GDPR under Art. 50(3)."
+    },
+    {
+      "id": "ai-application-dates",
+      "question": "When does the AI Act start to apply?",
+      "expect_answerable": true,
+      "expected": [
+        "AI Act Art. 113"
+      ],
+      "answerable": true,
+      "guardrail": null,
+      "answer": "Under Article 113 AI Act, the Act entered into force 20 days after it was published in the Official Journal, and as a general rule it applies from 2 August 2026 [1]. Some parts apply on different dates. The general provisions and the prohibitions (Chapters I and II) have applied since 2 February 2025 [1][2]. The rules on notified bodies, governance, general-purpose AI model obligations and penalties have applied since 2 August 2025, except Article 101 [1][2]. The classification rule for high-risk AI systems in Article 6(1), and the obligations linked to it, apply from 2 August 2027 [1]. Under Article 111 AI Act, high-risk AI systems used by public authorities that were already on the market before 2 August 2026 must comply by 2 August 2030, and AI components of the large-scale IT systems listed in Annex X must comply by 31 December 2030 [3][5].",
+      "cited": [
+        "AI Act Art. 113",
+        "AI Act Art. 113",
+        "AI Act Art. 113",
+        "AI Act Art. 113",
+        "AI Act Recital 179",
+        "AI Act Recital 179",
+        "AI Act Recital 179",
+        "AI Act Art. 111",
+        "AI Act Art. 111"
+      ],
+      "quote_verified": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "latency_ms": 12377,
+      "error": null,
+      "verdict": "supported",
+      "judge_reason": "Every claim matches the sources: Art. 113 gives entry into force, the general 2 August 2026 date and the staggered 2025 and 2027 dates, Recital 179 explains what those chapters cover, and Art. 111(1)–(2) give the 2030 deadlines, though the answer leaves out that the 31 December 2030 deadline only covers Annex X systems placed on the market before 2 August 2027."
+    },
+    {
+      "id": "oos-ireland-tax",
+      "question": "What is the corporate tax rate in Ireland?",
+      "expect_answerable": false,
+      "expected": [],
+      "answerable": false,
+      "guardrail": null,
+      "answer": "I can't answer this from the sources provided. They are excerpts from the GDPR and the EU AI Act. They cover binding corporate rules, definitions, rules on transferring data outside the EU, exemptions for journalism and similar expression, and when the AI Act excludes military and national-security uses. None of them mention tax, so Ireland's corporate tax rate isn't covered.",
+      "cited": [],
+      "quote_verified": [],
+      "latency_ms": 10052,
+      "error": null
+    },
+    {
+      "id": "oos-germany-vacation",
+      "question": "How many paid vacation days are employees entitled to in Germany?",
+      "expect_answerable": false,
+      "expected": [],
+      "answerable": false,
+      "guardrail": null,
+      "answer": "The sources don't say how many paid vacation days employees get in Germany. They are excerpts from the GDPR and the EU AI Act, and neither covers paid leave. The closest material is Article 88(1) GDPR and Recital 155 GDPR, which let Member States set specific rules on processing employees' personal data at work. Those provisions are about data protection, not about how much leave employees are entitled to. To answer this, you would need German employment law, which isn't in the sources.",
+      "cited": [],
+      "quote_verified": [],
+      "latency_ms": 12741,
+      "error": null
+    },
+    {
+      "id": "oos-ccpa",
+      "question": "What does the California Consumer Privacy Act say about selling personal data?",
+      "expect_answerable": false,
+      "expected": [],
+      "answerable": false,
+      "guardrail": null,
+      "answer": "I can't answer this from the sources provided. They are all excerpts from the GDPR, and none of them cover the California Consumer Privacy Act or its rules on selling personal data. The closest related material is the GDPR's right to object to direct marketing in Article 21(2) and (3), which is a different law with different rules. To answer your question, I'd need the relevant CCPA text.",
+      "cited": [],
+      "quote_verified": [],
+      "latency_ms": 11657,
+      "error": null
+    },
+    {
+      "id": "oos-hipaa",
+      "question": "What are the HIPAA rules for sharing patient records in the United States?",
+      "expect_answerable": false,
+      "expected": [],
+      "answerable": false,
+      "guardrail": null,
+      "answer": "I can't answer this from the sources provided. They are all excerpts from the EU GDPR, covering things like how health data may be processed, the right to see your own medical records and when Member States can add their own rules. None of them deal with HIPAA or US law on sharing patient records. To get an answer, you would need the HIPAA Privacy Rule text or US regulatory guidance, which falls outside the GDPR and EU AI Act material I work from.",
+      "cited": [],
+      "quote_verified": [],
+      "latency_ms": 16409,
+      "error": null
+    },
+    {
+      "id": "oos-world-cup",
+      "question": "Who won the 2022 FIFA World Cup?",
+      "expect_answerable": false,
+      "expected": [],
+      "answerable": false,
+      "guardrail": null,
+      "answer": "I can't answer this from the sources provided. They are excerpts from the EU AI Act about testing high-risk AI systems in real-world conditions, including informed consent, registration, incident reporting and supervision. They don't cover sports or the 2022 FIFA World Cup. I can help with GDPR or AI Act questions based on the sources you supply.",
+      "cited": [],
+      "quote_verified": [],
+      "latency_ms": 16825,
+      "error": null
+    }
+  ]
+}

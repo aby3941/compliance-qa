@@ -1,0 +1,89 @@
+{
+  "n": 25,
+  "modes": {
+    "vector": {
+      "hit@1": 0.28,
+      "hit@3": 0.48,
+      "hit@5": 0.6,
+      "hit@10": 0.72,
+      "mrr@10": 0.417
+    },
+    "keyword": {
+      "hit@1": 0.08,
+      "hit@3": 0.2,
+      "hit@5": 0.28,
+      "hit@10": 0.4,
+      "mrr@10": 0.159
+    },
+    "hybrid": {
+      "hit@1": 0.28,
+      "hit@3": 0.4,
+      "hit@5": 0.52,
+      "hit@10": 0.64,
+      "mrr@10": 0.375
+    },
+    "hybrid_rerank": {
+      "hit@1": 0.28,
+      "hit@3": 0.64,
+      "hit@5": 0.72,
+      "hit@10": 0.88,
+      "mrr@10": 0.498
+    },
+    "multi_query_rerank": {
+      "hit@1": 0.32,
+      "hit@3": 0.68,
+      "hit@5": 0.76,
+      "hit@10": 0.88,
+      "mrr@10": 0.528
+    }
+  },
+  "misses": {
+    "vector": [
+      "ho-gdpr-bought-list",
+      "ho-gdpr-household",
+      "ho-ai-deployer-definition",
+      "ho-ai-conformity",
+      "ho-ai-instructions",
+      "ho-ai-gpai-red-teaming",
+      "ho-ai-face-scraping"
+    ],
+    "keyword": [
+      "ho-gdpr-tell-partners",
+      "ho-gdpr-joint-controllers",
+      "ho-gdpr-transfer-exception",
+      "ho-gdpr-research",
+      "ho-gdpr-household",
+      "ho-gdpr-group-transfers",
+      "ho-gdpr-regulator-ban",
+      "ho-gdpr-high-risk-consult",
+      "ho-ai-deployer-definition",
+      "ho-ai-importer",
+      "ho-ai-conformity",
+      "ho-ai-instructions",
+      "ho-ai-gpai-red-teaming",
+      "ho-ai-face-scraping",
+      "ho-ai-sme-support"
+    ],
+    "hybrid": [
+      "ho-gdpr-tell-partners",
+      "ho-gdpr-bought-list",
+      "ho-gdpr-household",
+      "ho-gdpr-regulator-ban",
+      "ho-ai-deployer-definition",
+      "ho-ai-conformity",
+      "ho-ai-instructions",
+      "ho-ai-gpai-red-teaming",
+      "ho-ai-face-scraping"
+    ],
+    "hybrid_rerank": [
+      "ho-gdpr-tell-partners",
+      "ho-ai-deployer-definition",
+      "ho-ai-conformity"
+    ],
+    "multi_query_rerank": [
+      "ho-gdpr-bought-list",
+      "ho-ai-deployer-definition",
+      "ho-ai-conformity"
+    ]
+  }
+}
