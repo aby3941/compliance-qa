@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compliance Q&amp;A</title>
+<link rel="icon" href="data:,">
+<style>
+  :root {
+    --bg: #f6f7f9;
+    --card: #ffffff;
+    --text: #1d2330;
+    --muted: #5b6475;
+    --border: #dde1e8;
+    --accent: #1f4fd1;
+    --accent-dark: #173c9f;
+    --ok-bg: #e7f6ec;
+    --ok-text: #1b6b36;
+    --warn-bg: #fff4e0;
+    --warn-text: #8a4b00;
+    --error-bg: #fdecec;
+    --error-text: #a12424;
+    --notice-bg: #eef1f6;
+    --radius: 10px;
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  .page { max-width: 760px; margin: 0 auto; padding: 32px 20px 48px; }
+  header h1 { margin: 0; font-size: 1.75rem; letter-spacing: -0.01em; }
+  header p { margin: 4px 0 0; color: var(--muted); }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-top: 20px;
+  }
+  label { font-weight: 600; display: block; margin-bottom: 6px; }
+  textarea, select, button { font: inherit; color: inherit; }
+  textarea {
+    width: 100%;
+    min-height: 84px;
+    resize: vertical;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #fff;
+  }
+  .controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; margin-top: 12px; }
+  .controls .field { flex: 1 1 180px; }
+  select {
+    width: 100%;
+    padding: 9px 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #fff;
+  }
+  .ask {
+    padding: 10px 22px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--accent);
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .ask:hover { background: var(--accent-dark); }
+  .ask:disabled { opacity: 0.6; cursor: progress; }
+  .hint { margin: 8px 0 0; font-size: 0.85rem; color: var(--muted); }
+  .examples { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .examples span { width: 100%; font-size: 0.85rem; color: var(--muted); }
+  .chip {
+    border: 1px solid var(--border);
+    background: var(--notice-bg);
+    border-radius: 14px;
+    padding: 5px 12px;
+    font-size: 0.875rem;
+    text-align: left;
+    cursor: pointer;
+  }
+  .chip:hover { border-color: var(--accent); }
+  :focus-visible { outline: 3px solid #8fb0ff; outline-offset: 2px; }
+  textarea:focus-visible, select:focus-visible { border-color: var(--accent); }
+
+  .status { display: flex; align-items: center; gap: 10px; color: var(--muted); }
+  .spinner {
+    width: 18px; height: 18px;
+    border: 3px solid var(--border);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .spinner { animation: none; } }
+
+  .error { background: var(--error-bg); color: var(--error-text); border-color: #f3c4c4; }
+  .notice { background: var(--notice-bg); }
+  .notice h2, .answer h2, .sources h2 {
+    margin: 0 0 8px; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em;
+    color: var(--muted);
+  }
+  .answer-text { margin: 0; font-size: 1.05rem; white-space: pre-line; }
+  .marker {
+    display: inline-block;
+    min-width: 1.5em;
+    padding: 0 4px;
+    margin-left: 1px;
+    border-radius: 4px;
+    background: #e5ecff;
+    color: var(--accent-dark);
+    font-size: 0.75em;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    vertical-align: super;
+    line-height: 1.4;
+  }
+  .marker:hover { background: #cfdcff; }
+  /* The word before a marker group, the markers and the punctuation after them never split. */
+  .cite-group { white-space: nowrap; }
+  .meta { margin: 12px 0 0; font-size: 0.8rem; color: var(--muted); }
+
+  .source-list { list-style: none; margin: 0; padding: 0; }
+  .source { padding: 14px 0; border-top: 1px solid var(--border); scroll-margin-top: 16px; }
+  .source:first-child { border-top: 0; padding-top: 4px; }
+  .source:target { background: #f3f6ff; box-shadow: -20px 0 0 #f3f6ff, 20px 0 0 #f3f6ff; }
+  .source-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+  .source-num { font-weight: 700; color: var(--accent-dark); }
+  .source-ref { font-weight: 600; }
+  .source-title { color: var(--muted); }
+  .source-link { margin-left: auto; font-size: 0.875rem; color: var(--accent); white-space: nowrap; }
+  blockquote {
+    margin: 8px 0 0;
+    padding: 6px 12px;
+    border-left: 3px solid var(--border);
+    color: #343b49;
+    font-style: italic;
+  }
+  .badge {
+    display: inline-block;
+    margin-top: 6px;
+    padding: 1px 8px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+  }
+  .badge.ok { background: var(--ok-bg); color: var(--ok-text); }
+  .badge.warn { background: var(--warn-bg); color: var(--warn-text); }
+  details { margin-top: 14px; }
+  summary { cursor: pointer; color: var(--muted); font-size: 0.9rem; }
+  details .source-list { margin-top: 6px; }
+
+  footer { margin-top: 28px; font-size: 0.8rem; color: var(--muted); text-align: center; }
+  .visually-hidden {
+    position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip: rect(0 0 0 0); white-space: nowrap;
+  }
+  @media (max-width: 520px) {
+    .page { padding: 20px 14px 36px; }
+    .card { padding: 16px; }
+    .ask { width: 100%; }
+    .source-link { margin-left: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <h1>Compliance Q&amp;A</h1>
+    <p>GDPR and EU AI Act, answered with citations</p>
+  </header>
+
+  <main>
+    <form id="ask-form" class="card" novalidate>
+      <label for="question">Your question</label>
+      <textarea id="question" name="question" maxlength="500" required
+                placeholder="e.g. Can a customer make us delete their data?"
+                aria-describedby="question-hint"></textarea>
+      <p id="question-hint" class="hint">Press Enter to ask, Shift+Enter for a new line.</p>
+      <div class="controls">
+        <div class="field">
+          <label for="regulation">Regulation</label>
+          <select id="regulation" name="regulation">
+            <option value="">All</option>
+            <option value="GDPR">GDPR</option>
+            <option value="AI_ACT">AI Act</option>
+          </select>
+        </div>
+        <button id="ask-button" class="ask" type="submit">Ask</button>
+      </div>
+      <div class="examples" role="group" aria-label="Example questions">
+        <span>Try an example:</span>
+        <button type="button" class="chip">Can a customer make us delete their data?</button>
+        <button type="button" class="chip">We use AI to screen job applications. Is that high-risk?</button>
+        <button type="button" class="chip">How quickly must we report a data breach to the regulator?</button>
+      </div>
+    </form>
+
+    <div id="status" class="card status" role="status" aria-live="polite" hidden>
+      <div class="spinner" aria-hidden="true"></div>
+      <span>Searching the regulations and drafting an answer…</span>
+    </div>
+    <div id="error" class="card error" role="alert" hidden></div>
+    <div id="result" aria-live="polite"></div>
+  </main>
+
+  <footer>Answers are generated from the official text and may be incomplete. Not legal advice.</footer>
+</div>
+
+<script>
+(() => {
+  "use strict";
+
+  const form = document.getElementById("ask-form");
+  const question = document.getElementById("question");
+  const regulation = document.getElementById("regulation");
+  const button = document.getElementById("ask-button");
+  const statusBox = document.getElementById("status");
+  const errorBox = document.getElementById("error");
+  const result = document.getElementById("result");
+
+  const MIN_CHARS = 3;
+  const MAX_CHARS = 500;
+  const GUARDRAIL_NOTES = {
+    no_sources: "No provision in the GDPR or AI Act matched this question.",
+    no_valid_citations: "The draft answer could not be tied to the retrieved text, so it was withheld.",
+  };
+
+  /** Create an element with optional class and text; text is always set as textContent. */
+  function el(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined && text !== null) node.textContent = String(text);
+    return node;
+  }
+
+  /** Only official EUR-Lex links are rendered; anything else returns null. */
+  function eurLexUrl(url) {
+    return typeof url === "string" && url.startsWith("https://eur-lex.europa.eu/") ? url : null;
+  }
+
+  function setLoading(loading) {
+    button.disabled = loading;
+    button.textContent = loading ? "Asking…" : "Ask";
+    statusBox.hidden = !loading;
+    form.setAttribute("aria-busy", String(loading));
+  }
+
+  function showError(message) {
+    errorBox.textContent = message;
+    errorBox.hidden = false;
+  }
+
+  /**
+   * Answer text with every [n] marker turned into a link to source n. The word before a marker
+   * group, its markers and the punctuation right after them go into one nowrap span, so a line
+   * never starts with a marker or with that punctuation. Spaces before markers are dropped
+   * because the markers render as superscripts.
+   */
+  function answerParagraph(text, validNumbers) {
+    const p = el("p", "answer-text");
+    const group = /(\S*?)\s*((?:\[\d+\]\s*)*\[\d+\])([.,;:!?)]*)/g;
+    let last = 0;
+    let match;
+    while ((match = group.exec(text)) !== null) {
+      p.append(document.createTextNode(text.slice(last, match.index)));
+      const span = el("span", "cite-group", match[1]);
+      for (const [marker, digits] of match[2].matchAll(/\[(\d+)\]/g)) {
+        const n = Number(digits);
+        span.append(validNumbers.has(n) ? markerLink(n) : document.createTextNode(marker));
+      }
+      span.append(document.createTextNode(match[3]));
+      p.append(span);
+      last = group.lastIndex;
+    }
+    p.append(document.createTextNode(text.slice(last)));
+    return p;
+  }
+
+  function markerLink(n) {
+    const link = el("a", "marker", n);
+    link.href = "#source-" + n;
+    link.setAttribute("aria-label", "Source " + n);
+    link.addEventListener("click", () => revealSource(n));
+    return link;
+  }
+
+  function revealSource(n) {
+    const target = document.getElementById("source-" + n);
+    const details = target && target.closest("details");
+    if (details) details.open = true;
+  }
+
+  function sourceItem(source, quotes) {
+    const li = el("li", "source");
+    li.id = "source-" + source.n;
+    const head = el("div", "source-head");
+    head.append(el("span", "source-num", "[" + source.n + "]"));
+    head.append(el("span", "source-ref", source.ref));
+    if (source.title) head.append(el("span", "source-title", source.title));
+    const url = eurLexUrl(source.url);
+    if (url) {
+      const link = el("a", "source-link", "Read on EUR-Lex");
+      link.href = url;
+      link.target = "_blank";
+      link.rel = "noopener";
+      head.append(link);
+    }
+    li.append(head);
+    for (const citation of quotes) {
+      li.append(el("blockquote", "", citation.quote));
+      li.append(citation.quote_verified
+        ? el("span", "badge ok", "✓ verified quote")
+        : el("span", "badge warn", "⚠ quote not found in source"));
+    }
+    return li;
+  }
+
+  function sourceList(sources, quotesByNumber) {
+    const ol = el("ol", "source-list");
+    for (const source of sources) ol.append(sourceItem(source, quotesByNumber.get(source.n) || []));
+    return ol;
+  }
+
+  function metaLine(answer) {
+    const parts = [];
+    if (answer.model) parts.push("Answered by " + answer.model + " (" + answer.backend + ")");
+    parts.push("retrieval " + answer.retrieval_ms + " ms");
+    if (answer.generation_ms) parts.push("generation " + answer.generation_ms + " ms");
+    return el("p", "meta", parts.join(" · "));
+  }
+
+  function render(answer) {
+    const quotesByNumber = new Map();
+    for (const citation of answer.citations) {
+      if (!quotesByNumber.has(citation.n)) quotesByNumber.set(citation.n, []);
+      quotesByNumber.get(citation.n).push(citation);
+    }
+    const cited = answer.sources.filter((s) => quotesByNumber.has(s.n));
+    const others = answer.sources.filter((s) => !quotesByNumber.has(s.n));
+    const nodes = [];
+
+    if (answer.answerable) {
+      const card = el("section", "card answer");
+      card.setAttribute("aria-label", "Answer");
+      card.append(el("h2", "", "Answer"));
+      card.append(answerParagraph(answer.answer, new Set(answer.sources.map((s) => s.n))));
+      card.append(metaLine(answer));
+      nodes.push(card);
+    } else {
+      const notice = el("section", "card notice");
+      notice.setAttribute("aria-label", "No answer");
+      notice.append(el("h2", "", "No answer found"));
+      notice.append(el("p", "answer-text", answer.answer));
+      const note = GUARDRAIL_NOTES[answer.guardrail];
+      if (note) notice.append(el("p", "meta", note));
+      notice.append(metaLine(answer));
+      nodes.push(notice);
+    }
+
+    if (answer.sources.length) {
+      const card = el("section", "card sources");
+      card.setAttribute("aria-label", "Sources");
+      if (cited.length) {
+        card.append(el("h2", "", "Cited sources"));
+        card.append(sourceList(cited, quotesByNumber));
+      }
+      if (others.length) {
+        const details = el("details");
+        details.append(el("summary", "", "Other retrieved provisions (" + others.length + ")"));
+        details.append(sourceList(others, quotesByNumber));
+        if (!cited.length) details.open = true;
+        card.append(details);
+      }
+      nodes.push(card);
+    }
+    result.replaceChildren(...nodes);
+  }
+
+  async function errorMessage(response) {
+    let detail = null;
+    try {
+      detail = (await response.json()).detail;
+    } catch (_) {
+      // not JSON: fall through to the generic message
+    }
+    if (response.status === 422) return "Please enter a question between 3 and 500 characters.";
+    if (typeof detail === "string") return detail;
+    return "Something went wrong (HTTP " + response.status + "). Please try again.";
+  }
+
+  async function ask() {
+    const text = question.value.trim();
+    errorBox.hidden = true;
+    if (text.length < MIN_CHARS || text.length > MAX_CHARS) {
+      showError("Please enter a question between 3 and 500 characters.");
+      question.focus();
+      return;
+    }
+    setLoading(true);
+    result.replaceChildren();
+    try {
+      const response = await fetch("./ask", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ question: text, regulation: regulation.value || null }),
+      });
+      if (!response.ok) {
+        showError(await errorMessage(response));
+        return;
+      }
+      render(await response.json());
+    } catch (_) {
+      showError("Could not reach the server. Check your connection and try again.");
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (!button.disabled) ask();
+  });
+
+  question.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" && !event.shiftKey && !event.isComposing) {
+      event.preventDefault();
+      form.requestSubmit();
+    }
+  });
+
+  for (const chip of document.querySelectorAll(".chip")) {
+    chip.addEventListener("click", () => {
+      question.value = chip.textContent;
+      form.requestSubmit();
+    });
+  }
+})();
+</script>
+</body>
+</html>
