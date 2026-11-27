@@ -4,10 +4,10 @@ from __future__ import annotations
 
 import numpy as np
 import pytest
-from compliance_qa.embed import FastEmbedEmbedder
-from compliance_qa.rerank import FastEmbedReranker
 
 from compliance_qa import embed, rerank
+from compliance_qa.embed import FastEmbedEmbedder
+from compliance_qa.rerank import FastEmbedReranker
 
 
 def _vector(text: str, dim: int) -> np.ndarray:

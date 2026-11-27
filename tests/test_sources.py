@@ -6,6 +6,8 @@ from pathlib import Path
 
 import httpx
 import pytest
+
+from compliance_qa import sources
 from compliance_qa.sources import (
     SOURCES,
     Source,
@@ -15,8 +17,6 @@ from compliance_qa.sources import (
     get_source,
     raw_path,
 )
-
-from compliance_qa import sources
 
 VALID_BODY = (
     b'<?xml version="1.0" encoding="UTF-8"?>\n'
