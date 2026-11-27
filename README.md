@@ -160,6 +160,23 @@ evals/         golden questions (development and held-out) and results
 tests/         unit, integration and slow tests
 ```
 
+## How this was built
+
+Built with AI coding agents (Claude Code), spec-first and test-first, with each role kept separate:
+
+1. **Spec first.** [`docs/SPEC.md`](docs/SPEC.md) defined every interface, rule and edge case before any code existed.
+2. **Tests from the spec.** One agent wrote the tests from the spec alone. It then proved them: it broke a throwaway implementation on purpose and checked that every break was caught.
+3. **Code to pass them.** A different agent wrote the implementation and was not allowed to edit the tests.
+4. **Independent review.** A third agent reviewed and attacked the result. It found:
+   - a database connection that was never reopened after a drop;
+   - an OS error that escaped as a crash instead of a clean error;
+   - UI links that weren't restricted to EUR-Lex;
+   - per-request logging that could mix up concurrent requests.
+   All were fixed and pinned with new tests.
+5. **Measured, not claimed.** Each improvement started as a measured problem in the evals: the length-biased keyword ranking, then the vocabulary gap that query rewriting fixed. Every number in this README comes from an eval run.
+
+Keeping the test writer, the implementer and the reviewer separate means the tests don't just mirror the code. Every claim is also checked by someone who didn't write it.
+
 ## Limitations and next steps
 
 - **Coverage:** two regulations, English only, no national laws, guidance or case law.
